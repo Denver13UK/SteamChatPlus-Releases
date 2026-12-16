@@ -8,13 +8,35 @@ WINDOWS_ASSET="SteamChatPlus-Windows.exe"
 MACOS_ASSET="SteamChatPlus-macOS-arm64.dmg"
 
 clear
+read_menu_choice() {
+    local input
+    while true; do
+        printf '> '
+        if ! IFS= read -r input </dev/tty; then
+            printf '\nCould not read input from the terminal. Please run this installer in Terminal.\n' >&2
+            return 1
+        fi
+
+        case "$input" in
+            1|2)
+                REPLY="$input"
+                return 0
+                ;;
+            *)
+                printf 'Please enter 1 or 2.\n\n'
+                ;;
+        esac
+    done
+}
+
 printf '%s\n\n' "Welcome to SteamChatPlus install setup"
 printf '%s\n' "What would you like to do?"
 printf '%s\n\n' "PRESS:"
 printf '%s\n' "(1) Install App"
 printf '%s\n' "(2) Install Extension"
 printf '\n'
-read -r -p "> " choice </dev/tty
+read_menu_choice
+choice="$REPLY"
 
 RELEASE_JSON="$(curl -fsSL -H "Accept: application/vnd.github+json" "$API_URL")"
 
@@ -46,7 +68,8 @@ case "$choice" in
         printf '%s\n' "(1) Windows"
         printf '%s\n' "(2) macOS"
         printf '\n'
-        read -r -p "> " platform </dev/tty
+        read_menu_choice
+        platform="$REPLY"
 
         case "$platform" in
             1)
