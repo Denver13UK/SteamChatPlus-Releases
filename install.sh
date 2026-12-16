@@ -14,7 +14,7 @@ printf '%s\n\n' "PRESS:"
 printf '%s\n' "(1) Install App"
 printf '%s\n' "(2) Install Extension"
 printf '\n'
-read -r -p "> " choice
+read -r -p "> " choice </dev/tty
 
 RELEASE_JSON="$(curl -fsSL -H "Accept: application/vnd.github+json" "$API_URL")"
 
@@ -46,7 +46,7 @@ case "$choice" in
         printf '%s\n' "(1) Windows"
         printf '%s\n' "(2) macOS"
         printf '\n'
-        read -r -p "> " platform
+        read -r -p "> " platform </dev/tty
 
         case "$platform" in
             1)
